@@ -48,11 +48,11 @@ a{color:inherit}
 /* ---------- HOME ---------- */
 .board{position:relative;display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;
   gap:24px;align-items:center;padding-block:40px 56px;min-height:640px}
-.col{display:flex;flex-direction:column;gap:30px;align-items:center}
-.col.left .doodle:nth-child(odd){transform:translateX(-18px) rotate(-4deg)}
-.col.left .doodle:nth-child(even){transform:translateX(22px) rotate(3deg)}
-.col.right .doodle:nth-child(odd){transform:translateX(20px) rotate(4deg)}
-.col.right .doodle:nth-child(even){transform:translateX(-16px) rotate(-3deg)}
+.col{display:flex;flex-direction:column;gap:24px;align-items:center;align-self:stretch;justify-content:space-between;padding-block:24px}
+.col.left .doodle:nth-child(odd){transform:translateX(-8px) rotate(-3deg)}
+.col.left .doodle:nth-child(even){transform:translateX(8px) rotate(2deg)}
+.col.right .doodle:nth-child(odd){transform:translateX(8px) rotate(3deg)}
+.col.right .doodle:nth-child(even){transform:translateX(-8px) rotate(-2deg)}
 
 .doodle{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;
   width:150px;cursor:pointer}
