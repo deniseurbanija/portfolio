@@ -204,27 +204,16 @@ button.copy:hover{background:var(--bordo-wash)}
 .ann a{font-size:29px;color:var(--bordo);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .ann a:hover{text-decoration-style:wavy}
 
-/* security: a certificate, drawn */
-.cert{display:flex;gap:18px;align-items:flex-start;margin-top:18px;transform:rotate(-.8deg)}
-.cert .seal{width:58px;height:58px;flex:none}
-.cert .seal *{fill:none;stroke:var(--bordo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.cert > div{display:flex;flex-direction:column;gap:8px;min-width:0}
-.cert h3{margin:0}
-.cert .links{font-size:24px}
 
 /* contact: a letter */
 .letter{transform:rotate(-1deg);padding:22px 24px 26px;display:flex;flex-direction:column;gap:14px}
 .letter h3{font-size:34px}
 
-.sec .a1{left:0;top:10px;width:170px;transform:rotate(-4deg)}
+.sec .a1{left:0;top:0;width:170px;transform:rotate(-4deg)}
 .sec .a1 svg{margin-left:90px}
-.sec .a2{right:0;top:40px;transform:rotate(3deg);align-items:flex-end;text-align:right}
-.sec .a2 svg{margin-right:100px}
-.sec .a3{left:10px;top:560px;width:170px;transform:rotate(-2deg)}
-.sec .a3 svg{margin-left:80px}
-.sec .a4{right:10px;top:570px;width:180px;transform:rotate(2deg);align-items:flex-end;text-align:right}
+.sec .a4{right:10px;top:610px;width:180px;transform:rotate(2deg);align-items:flex-end;text-align:right}
 .sec .a4 svg{position:absolute;left:-58px;top:4px}
-.sec .a5{left:20px;top:250px;width:170px;transform:rotate(-3deg)}
+.sec .a5{left:20px;top:205px;width:170px;transform:rotate(-3deg)}
 .sec .a5 svg{margin-left:96px}
 
 .about .a1{left:20px;top:40px;transform:rotate(-4deg);text-decoration:none;align-items:center;text-align:center}
@@ -248,6 +237,7 @@ button.copy:hover{background:var(--bordo-wash)}
 
 @media (max-width:1100px){
   .notes{margin:8px 0}
+  .sec .ann{display:none}
   .ann a{font-size:26px}
   .sketch{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center}
   .sketch-body{order:-1;flex-basis:100%}
@@ -271,11 +261,22 @@ button.copy:hover{background:var(--bordo-wash)}
 }
 
 /* ---------- writeups ---------- */
-.writeup-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;margin-top:6px;transform:rotate(.6deg)}
-.writeup-card:hover{background:var(--bordo-wash)}
-.writeup-card .kicker{font-family:var(--hand);font-size:22px;color:var(--ink-soft);line-height:1}
-.writeup-card p{font-size:16.5px}
-.writeup-card .go{font-family:var(--hand);font-size:25px;color:var(--bordo)}
+.sec .group{display:flex;flex-direction:column;gap:16px}
+.sec .group + .group{margin-top:40px}
+.sec .meta{margin-bottom:-6px}
+.title-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.title-row .scribble-title{margin:0}
+.title-row .links{font-size:26px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;padding:20px 24px 22px;transform:rotate(.5deg);transition:background .15s, transform .15s}
+.card.tilt{transform:rotate(-.6deg)}
+.card:hover,.card:focus-visible{background:var(--bordo-wash);transform:rotate(0)}
+.card .kicker{font-family:var(--hand);font-size:23px;color:var(--ink-soft);line-height:1}
+.card h3{margin:0;padding-right:64px}
+.card p{font-size:16.5px;line-height:1.55}
+.card code{font-family:var(--mono);font-size:.88em}
+.card .go{font-family:var(--hand);font-size:26px;color:var(--bordo);line-height:1;margin-top:2px}
+.card .seal{position:absolute;top:16px;right:20px;width:52px;height:52px}
+.card .seal *{fill:none;stroke:var(--bordo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tagline{display:flex;flex-wrap:wrap;gap:6px 10px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
 .tagline span{border:1.5px dashed var(--line);border-radius:14px;padding:1px 10px}
 
@@ -551,27 +552,33 @@ button.copy:hover{background:var(--bordo-wash)}
       <span>theory, too</span><small>networks, threats, incident response</small></p>
 
     <div class="sketch-body">
-      <span class="meta">✶ hands-on</span>
-      <h2 id="thl-title" class="scribble-title">The Hackers Labs
-        <svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q40 3 80 9 T160 8 T217 6"/></svg></h2>
-      <div class="links"><a href="https://labs.thehackerslabs.com/hacker/10596" target="_blank" rel="noopener">my profile</a></div>
-
-      <a class="writeup-card step" href="#writeup-accounting">
-        <span class="kicker">writeup · Windows · easy</span>
-        <h3>Accounting</h3>
-        <p>SMB null session, leaked credentials, MSSQL <code>xp_cmdshell</code> running as SYSTEM. The real flag was hiding in an NTFS alternate data stream.</p>
-        <div class="tagline"><span>smb</span><span>mssql</span><span>xp_cmdshell</span><span>ADS</span></div>
-        <span class="go">read the writeup →</span>
-      </a>
-
-      <div class="cert step">
-        <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="26" r="16"/><path d="M22 40 L18 56 L26 50 L30 57 L34 50 L42 56 L38 40"/><path d="M24 26 L29 31 L37 21"/></svg>
-        <div>
-          <h3>Junior Cybersecurity Analyst</h3>
-          <p>Cisco Networking Academy career path: network security, threat analysis, endpoint protection and incident response.</p>
-          <div class="links"><a href="https://www.netacad.com/career-paths/cybersecurity" target="_blank" rel="noopener">about the path</a></div>
+      <section class="group" aria-labelledby="thl-title">
+        <span class="meta">✶ practice</span>
+        <div class="title-row">
+          <h2 id="thl-title" class="scribble-title">The Hackers Labs
+            <svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q40 3 80 9 T160 8 T217 6"/></svg></h2>
+          <div class="links"><a href="https://labs.thehackerslabs.com/hacker/10596" target="_blank" rel="noopener">my profile ↗</a></div>
         </div>
-      </div>
+        <p>I root vulnerable machines and write up how I got in, step by step.</p>
+        <a class="card step" href="#writeup-accounting">
+          <span class="kicker">writeup · Windows · easy</span>
+          <h3>Accounting</h3>
+          <p>SMB null session, leaked credentials, MSSQL <code>xp_cmdshell</code> running as SYSTEM. The real flag was hiding in an NTFS alternate data stream.</p>
+          <div class="tagline"><span>smb</span><span>mssql</span><span>xp_cmdshell</span><span>ADS</span></div>
+          <span class="go">read the writeup →</span>
+        </a>
+      </section>
+
+      <section class="group" aria-labelledby="cert-title">
+        <span class="meta">✶ certification</span>
+        <a class="card step tilt" href="https://www.netacad.com/career-paths/cybersecurity" target="_blank" rel="noopener">
+          <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="26" r="16"/><path d="M22 40 L18 56 L26 50 L30 57 L34 50 L42 56 L38 40"/><path d="M24 26 L29 31 L37 21"/></svg>
+          <span class="kicker">Cisco Networking Academy</span>
+          <h3 id="cert-title">Junior Cybersecurity Analyst</h3>
+          <p>Career path covering network security, threat analysis, endpoint protection and incident response.</p>
+          <span class="go">about the path ↗</span>
+        </a>
+      </section>
     </div>
   </article>
 </main>
