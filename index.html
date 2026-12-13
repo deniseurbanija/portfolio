@@ -624,7 +624,7 @@ button.copy:hover{background:var(--bordo-wash)}
 <pre class="code" data-lang="bash"><code>sudo nmap -p- --open --min-rate 5000 -vvv -n -Pn 192.168.56.101 -oG allPorts
 </code></pre>
 <blockquote class="margin">
-<p><strong>Nota mía:</strong> acá usé <code>--min-rate 5000</code>, pero aprendí que un <code>--min-rate 1000</code> es más prolijo/silencioso. Tirar 5000 paquetes por segundo es ruidoso y, en un entorno real con IDS/IPS, es una forma rápida de que te detecten. Para labs no pasa nada, pero me lo quiero acostumbrar a hacer bien.</p>
+<p><strong>Nota mía:</strong> acá usé <code>--min-rate 5000</code>, pero aprendí que un <code>--min-rate 1000</code> es más prolijo/silencioso. Tirar 5000 paquetes por segundo es ruidoso y, en un entorno real con IDS/IPS, es una forma rápida de que te detecten. Para labs no pasa nada, pero me quiero acostumbrar a hacerlo bien.</p>
 </blockquote>
 <p>Para quedarme solo con los puertos abiertos y en formato separado por comas (listo para pegarlo en el próximo nmap):</p>
 <pre class="code" data-lang="bash"><code>grep -oP '\d{1,5}(?=/open)' allPorts | paste -sd, -
