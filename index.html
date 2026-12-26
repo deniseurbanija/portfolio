@@ -46,13 +46,17 @@ a{color:inherit}
 .view[hidden]{display:none!important}
 
 /* ---------- HOME ---------- */
-.board{position:relative;display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;
+.board{position:relative;display:grid;grid-template-columns:1fr minmax(0,660px) 1fr;
   gap:24px;align-items:center;padding-block:40px 56px;min-height:640px}
 .col{display:flex;flex-direction:column;gap:24px;align-items:center;align-self:stretch;justify-content:space-between;padding-block:24px}
-.col.left .doodle:nth-child(odd){transform:translateX(-8px) rotate(-3deg)}
-.col.left .doodle:nth-child(even){transform:translateX(8px) rotate(2deg)}
-.col.right .doodle:nth-child(odd){transform:translateX(8px) rotate(3deg)}
-.col.right .doodle:nth-child(even){transform:translateX(-8px) rotate(-2deg)}
+/* doodles sit on an arc around the text: ends tuck in, middles bow out */
+.col.left .doodle:nth-child(1){transform:translateX(70px) rotate(-4deg)}
+.col.left .doodle:nth-child(2){transform:translateX(-10px) rotate(2deg)}
+.col.left .doodle:nth-child(3){transform:translateX(-10px) rotate(-2deg)}
+.col.left .doodle:nth-child(4){transform:translateX(70px) rotate(3deg)}
+.col.right .doodle:nth-child(1){transform:translateX(-70px) rotate(4deg)}
+.col.right .doodle:nth-child(2){transform:translateX(30px) rotate(-2deg)}
+.col.right .doodle:nth-child(3){transform:translateX(-10px) translateY(16px) rotate(-3deg)}
 
 .doodle{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;
   width:150px;cursor:pointer}
@@ -67,7 +71,7 @@ a{color:inherit}
 @keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}65%{transform:rotate(5deg)}}
 
 .center{position:relative;text-align:center;padding-block:12px}
-.hello{font-size:clamp(22px,min(3.1vw,4.3vh),38px);line-height:1.32;font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.005em}
+.hello{font-size:clamp(24px,min(2.9vw,5.2vh),38px);line-height:1.32;font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.005em}
 .hello .name{font-weight:500}
 .u{text-decoration:underline wavy var(--bordo);text-decoration-thickness:1.5px;text-underline-offset:7px}
 .strike{position:relative;white-space:nowrap}
